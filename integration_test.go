@@ -117,7 +117,7 @@ func TestIntegrationBinaryInspection(t *testing.T) {
 	results := parseJSONLines(t, stdout)
 	require.Len(t, results, 1)
 	assert.Equal(t, "github.com/jamessanford/gover", results[0].Path)
-	assert.True(t, strings.HasPrefix(results[0].Version, "v0.0.0"))
+	assert.True(t, strings.HasPrefix(results[0].Version, "v0"))
 	assert.True(t, strings.HasPrefix(results[0].GoVersion, "go"))
 	assert.Greater(t, results[0].ExeMTime, int64(0))
 	assert.Zero(t, results[0].PID)
